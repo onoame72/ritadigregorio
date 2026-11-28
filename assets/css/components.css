@@ -659,6 +659,57 @@
   color: var(--color-gold);
 }
 
+/* ===== Prenotazioni (embed Cal.com) ===== */
+/* Schede prezzo: stessa larghezza, ultima riga centrata, pulsante allineato in basso */
+.grid--prices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.grid--prices > .price-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 320px;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.grid--prices > .price-card .price-card__features {
+  flex-grow: 1;
+}
+
+.grid--prices > .price-card .btn {
+  align-self: flex-start;
+}
+
+/* Testo lungo "Come funziona": allineato a sinistra, senza doppio padding */
+.booking-howto {
+  padding: 0;
+  text-align: left;
+}
+
+.booking-embed {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.booking-embed__frame {
+  display: block;
+  width: 100%;
+  min-height: 700px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-light);
+}
+
+.booking-embed__placeholder,
+.booking-embed__note {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+
 /* ===== Griglia generica ===== */
 .grid {
   display: grid;

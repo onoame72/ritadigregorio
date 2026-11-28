@@ -80,7 +80,32 @@
     });
   }
 
+  // Prenotazioni: carica il calendario Cal.com nella pagina solo al clic
+  // (nessuna richiesta a terzi prima di una scelta esplicita).
+  // Senza JS il link apre direttamente la pagina di Cal.com.
+  function initBookingEmbed() {
+    var target = document.getElementById('booking-embed');
+    var links = document.querySelectorAll('[data-booking-embed]');
+    if (!target || !links.length) return;
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var url = new URL(link.href);
+        url.searchParams.set('embed', 'true');
+        var frame = document.createElement('iframe');
+        frame.className = 'booking-embed__frame';
+        frame.src = url.toString();
+        frame.title = 'Calendario prenotazioni';
+        frame.setAttribute('allow', 'payment');
+        target.replaceChildren(frame);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   function init() {
+    initBookingEmbed();
     initPromoDeadline();
     initHamburger();
     initScrollAnimations();

@@ -37,8 +37,12 @@
     { "href": "media.html", "label": "Media" },
     { "href": "lifestyle-matrix.html", "label": "Lifestyle Matrix" },
     { "href": "sii-gioia.html", "label": "Sii Gioia Academy" },
-    { "href": "sii-guerriero.html", "label": "Sii Guerriero" }
+    { "href": "sii-guerriero.html", "label": "Sii Guerriero" },
+    { "href": "prenota.html", "label": "Prenota" }
   ],
+  "booking": {
+    "calUrl": "https://cal.com/ritadigregorio"
+  },
   "promo": {
     "blackFriday": {
       "deadline": "2026-11-30T23:59:59+01:00",

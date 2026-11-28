@@ -1,0 +1,131 @@
+<!--page
+{
+  "path": "prenota.html",
+  "title": "Prenota un incontro online | Rita Di Gregorio",
+  "description": "Prenota online un incontro con Rita Di Gregorio: colloquio conoscitivo gratuito, meditazione guidata o incontro di coaching. Scegli data e ora.",
+  "ogTitle": "Prenota un incontro online",
+  "ogDescription": "Colloquio gratuito, meditazione guidata o incontro di coaching: scegli l'orario che preferisci e prenota online.",
+  "ogImage": "images/ritacolloquio-opt.jpg",
+  "priority": "0.9"
+}
+page-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+{{> head}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Incontri online di coaching e meditazione guidata",
+  "provider": { "@type": "Person", "name": "Rita Di Gregorio", "url": "{{site.url}}" },
+  "areaServed": "IT",
+  "url": "{{site.url}}/prenota.html"
+}
+</script>
+</head>
+<body>
+
+{{> topbar}}
+
+<main id="main">
+
+<section class="hero hero--dark">
+  <h1>Prenota un incontro</h1>
+  <p class="hero__label">Online, su Google Meet. Scegli tu data e ora</p>
+</section>
+
+<section class="section u-text-center">
+  <h2>Scegli il tipo di incontro</h2>
+  <p>Seleziona un incontro, poi scegli un orario libero nel calendario. Per gli incontri a pagamento potrai pagare online subito dopo aver scelto l'orario: la prenotazione è confermata a pagamento avvenuto.</p>
+
+  <!-- STYLEGUIDE-DEVIATION: prezzi non in content.json perche specifici di ogni servizio e soggetti a variazioni -->
+  <div class="grid grid--prices u-mt-30">
+
+    <div class="price-card">
+      <h3 class="price-card__title">Colloquio conoscitivo</h3>
+      <ul class="price-card__features">
+        <li>30 minuti online</li>
+        <li>Per conoscerci e capire come lavorare insieme</li>
+        <li>Prenotabile una sola volta</li>
+      </ul>
+      <p class="price-card__price">Gratuito</p>
+      <p class="price-card__note">La prenotazione viene confermata da Rita.</p>
+      <a class="btn" href="{{booking.calUrl}}/30min" data-booking-embed>Scegli un orario</a>
+    </div>
+
+    <div class="price-card">
+      <h3 class="price-card__title">Meditazione guidata</h3>
+      <ul class="price-card__features">
+        <li>30 minuti online</li>
+        <li>Una pausa guidata per ritrovare calma e presenza</li>
+      </ul>
+      <p class="price-card__price">50 €</p>
+      <p class="price-card__note">IVA inclusa. Pagamento online alla prenotazione.</p>
+      <a class="btn" href="{{booking.calUrl}}/15min" data-booking-embed>Prenota e paga</a>
+    </div>
+
+    <div class="price-card price-card--featured">
+      <h3 class="price-card__title">Incontro di coaching</h3>
+      <ul class="price-card__features">
+        <li>50 minuti online</li>
+        <li>Un incontro individuale costruito sul tuo obiettivo</li>
+      </ul>
+      <p class="price-card__price">80 €</p>
+      <p class="price-card__note">IVA inclusa. Pagamento online alla prenotazione.</p>
+      <a class="btn" href="{{booking.calUrl}}/incontro-di-coaching" data-booking-embed>Prenota e paga</a>
+    </div>
+
+    <div class="price-card">
+      <h3 class="price-card__title">Parent coaching</h3>
+      <ul class="price-card__features">
+        <li>50 minuti online, per genitori di adolescenti</li>
+        <li>Comunicazione, confini, regole e autonomia</li>
+      </ul>
+      <p class="price-card__price">80 €</p>
+      <p class="price-card__note">IVA inclusa. Pagamento online alla prenotazione.</p>
+      <a class="btn" href="{{booking.calUrl}}/parent-coaching" data-booking-embed>Prenota e paga</a>
+    </div>
+
+    <div class="price-card">
+      <h3 class="price-card__title">Supervisione e mentoring</h3>
+      <ul class="price-card__features">
+        <li>60 minuti online, per counselor e coach</li>
+        <li>Casi, dinamiche relazionali e strategie di intervento</li>
+      </ul>
+      <p class="price-card__price">120 €</p>
+      <p class="price-card__note">IVA inclusa. Pagamento online alla prenotazione.</p>
+      <a class="btn" href="{{booking.calUrl}}/incontro-di-supervisione-e-mentoring-per-coach" data-booking-embed>Prenota e paga</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section-alt u-text-center" id="calendario">
+  <h2>Calendario</h2>
+  <div class="booking-embed" id="booking-embed" aria-live="polite">
+    <p class="booking-embed__placeholder">Seleziona un incontro qui sopra per vedere gli orari disponibili.</p>
+  </div>
+  <p class="booking-embed__note">Il calendario è fornito da Cal.com e viene caricato solo quando selezioni un incontro. I pagamenti sono gestiti in modo sicuro da Stripe. Per i dettagli sul trattamento dei dati consulta la nostra <a href="https://www.iubenda.com/privacy-policy/{{iubenda.privacyId}}" target="_blank" rel="noopener">informativa privacy</a> e quelle di <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.com</a> e <a href="https://stripe.com/it/privacy" target="_blank" rel="noopener">Stripe</a>. Se il calendario non si apre, <a href="{{contact.whatsappUrl}}?text=Vorrei%20prenotare%20un%20incontro" target="_blank" rel="noopener">scrivimi su WhatsApp</a>.</p>
+</section>
+
+<section class="section u-text-center">
+  <h2>Come funziona</h2>
+  <div class="content booking-howto">
+    <ol>
+      <li>Scegli il tipo di incontro e un orario libero.</li>
+      <li>Inserisci nome ed email. Per gli incontri a pagamento paghi online con carta o altri metodi disponibili.</li>
+      <li>A pagamento avvenuto ricevi la conferma via email, con il link per collegarti su Google Meet.</li>
+    </ol>
+    <h3>Spostamenti e annullamenti</h3>
+    <p>Puoi spostare l'incontro gratuitamente fino a 24 ore prima, dal link che trovi nell'email di conferma. Oltre questo termine l'incontro non è rimborsabile. Se è Rita ad annullare, ricevi il rimborso completo.</p>
+  </div>
+</section>
+
+</main>
+
+{{> footer}}
+{{> cookie-banner}}
+
+</body>
+</html>

@@ -1005,6 +1005,25 @@
   margin-bottom: 5px;
 }
 
+/* ===== Pagina Academy ===== */
+.hero__logo {
+  display: block;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+.hero__text {
+  max-width: var(--content-max);
+  margin: 20px auto 0;
+}
+
+.price-card__old-price {
+  margin: 0 0 5px;
+  color: var(--color-text-on-dark-muted);
+  text-decoration: line-through;
+}
+
 [data-promo-deadline][hidden] {
   display: none;
 }

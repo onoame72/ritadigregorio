@@ -988,7 +988,7 @@
   color: var(--color-text);
 }
 
-/* ===== Promo (blocco offerta a tempo) ===== */
+/* ===== Promo (blocco evento/offerta a tempo) ===== */
 .promo__image {
   justify-self: center;
   width: 100%;
@@ -998,36 +998,6 @@
 .promo__label {
   color: var(--color-gold);
   margin-bottom: 5px;
-}
-
-.promo__price-line {
-  margin: 20px 0 0;
-  color: var(--color-text-muted);
-}
-
-.promo__price {
-  font-family: var(--font-heading);
-  font-size: var(--fs-h1);
-  line-height: var(--lh-heading);
-  color: var(--color-gold);
-  margin: 0;
-}
-
-.promo__price-note {
-  font-family: var(--font-body);
-  font-size: var(--fs-small);
-  color: var(--color-text-muted);
-}
-
-.promo__saving {
-  font-weight: bold;
-  margin: 0 0 10px;
-}
-
-.promo__note {
-  font-size: var(--fs-small);
-  color: var(--color-text-muted);
-  margin: 0;
 }
 
 [data-promo-deadline][hidden] {

@@ -684,6 +684,23 @@
   align-self: flex-start;
 }
 
+.grid--prices > .price-card[hidden] {
+  display: none;
+}
+
+/* Immagine di approfondimento a larghezza contenuta (es. calendario Academy) */
+.media-figure {
+  max-width: 700px;
+  margin: 30px auto 0;
+}
+
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
 /* Testo lungo "Come funziona": allineato a sinistra, senza doppio padding */
 .booking-howto {
   padding: 0;

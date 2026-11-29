@@ -44,11 +44,12 @@
     "calUrl": "https://cal.com/ritadigregorio"
   },
   "promo": {
-    "blackFriday": {
-      "deadline": "2026-11-30T23:59:59+01:00",
-      "bannerText": "Black Friday: 5 incontri + Lifestyle Matrix a 390 € (solo 5 pacchetti, fino al 30 novembre)",
-      "bannerLabel": "Scopri l'offerta",
-      "href": "index.html#black-friday"
+    "webinar2027": {
+      "firstDeadline": "2026-12-07T22:00:00+01:00",
+      "deadline": "2027-01-04T22:00:00+01:00",
+      "bannerText": "Webinar gratuito: 2027, scegli come vuoi stare. 7 dicembre e 4 gennaio, ore 20:30",
+      "bannerLabel": "Iscriviti",
+      "href": "webinar-2027.html"
     }
   },
   "academy": {

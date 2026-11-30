@@ -199,13 +199,14 @@ def build_page(page_file: Path, partials: dict, content: dict) -> dict:
         "path": meta["path"],
         "priority": meta.get("priority", "0.5"),
         "mtime": datetime.fromtimestamp(page_file.stat().st_mtime, tz=timezone.utc),
+        "sitemap": meta.get("sitemap", True),  # false => esclusa dalla sitemap
     }
 
 
 def build_sitemap(page_infos: list, content: dict) -> None:
     # Collect URLs already coming from migrated pages
     migrated_paths = {p["path"] for p in page_infos}
-    entries_data = list(page_infos)
+    entries_data = [p for p in page_infos if p.get("sitemap", True)]
 
     # Legacy (non-migrated) pages: keep them in the sitemap with mtime of the output file
     extra_file = ROOT / "sitemap.extra.json"

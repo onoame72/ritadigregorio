@@ -1024,6 +1024,16 @@
   text-decoration: line-through;
 }
 
+/* Domanda-gancio evidenziata in un blocco promo */
+.promo__hook {
+  margin: 0 0 20px;
+  padding-left: 16px;
+  border-left: 3px solid var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+
 [data-promo-deadline][hidden] {
   display: none;
 }

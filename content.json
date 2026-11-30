@@ -55,6 +55,7 @@
     }
   },
   "academy": {
-    "offerDeadline": "2027-01-07T23:59:59+01:00"
+    "offerDeadline": "2027-01-07T23:59:59+01:00",
+    "payRegalatiUrl": "https://buy.stripe.com/7sY8wRb3N3IG4XwcZhcs800"
   }
 }

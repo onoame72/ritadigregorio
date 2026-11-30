@@ -702,6 +702,11 @@
 }
 
 /* Testo lungo "Come funziona": allineato a sinistra, senza doppio padding */
+/* Colonna di testo dentro una .section (senza il padding di .content) */
+.content--flush {
+  padding: 0;
+}
+
 .booking-howto {
   padding: 0;
   text-align: left;

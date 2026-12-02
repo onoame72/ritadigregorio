@@ -1040,3 +1040,16 @@
 [data-promo-deadline][hidden] {
   display: none;
 }
+
+/* ===== Testo di invito sopra la CTA di acquisto ===== */
+.cta-lead {
+  font-size: var(--fs-h3);
+}
+
+/* Bottoni affiancati con spazio tra loro */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}

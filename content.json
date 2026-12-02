@@ -59,5 +59,12 @@
     "payRegalatiUrl": "https://buy.stripe.com/3cI8wRdbV3IGey6aR9cs802",
     "payGiftUrl": "https://buy.stripe.com/bJeeVf1td2EC9dM4sLcs804",
     "payDueUrl": "https://buy.stripe.com/7sYdRb9ZJfro61AaR9cs803"
+  },
+  "guerriero": {
+    "payUrl": "https://buy.stripe.com/eVqfZjgo7cfcgGef7pcs805"
+  },
+  "lifestyleMatrix": {
+    "paySingleUrl": "https://buy.stripe.com/3cI8wR8VF6US3Ts8J1cs806",
+    "payFollowupUrl": "https://buy.stripe.com/6oUbJ3fk3bb8cpY6ATcs807"
   }
 }

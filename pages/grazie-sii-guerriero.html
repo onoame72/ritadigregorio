@@ -1,0 +1,55 @@
+<!--page
+{
+  "path": "grazie-sii-guerriero.html",
+  "title": "Grazie per il tuo acquisto | Sii Guerriero",
+  "description": "Grazie per aver acquistato il videocorso Sii Guerriero. Ecco cosa succede ora.",
+  "ogTitle": "Grazie per il tuo acquisto",
+  "ogDescription": "Il tuo pagamento è andato a buon fine. Ecco come accedere al videocorso Sii Guerriero.",
+  "ogImage": "images/hero.avif",
+  "priority": "0.1",
+  "sitemap": false
+}
+page-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+{{> head}}
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+{{> topbar}}
+
+<main id="main">
+
+<section class="hero hero--dark">
+  <p class="hero__label">Videocorso Sii Guerriero</p>
+  <h1>Grazie per la tua fiducia.</h1>
+  <div class="hero__text">
+    <p>Il tuo acquisto è andato a buon fine.</p>
+    <p>Hai scelto di dedicare tempo a te stesso/a: è il primo passo, e il più importante.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="content content--flush">
+    <h2>Cosa succede ora</h2>
+    <ol>
+      <li>Ricevi via email la ricevuta del pagamento da Stripe. Se non la trovi, controlla anche la cartella dello spam.</li>
+      <li>Entro 24 ore ti scrivo all'indirizzo email che hai usato per il pagamento con le istruzioni per accedere alle 11 videolezioni.</li>
+      <li>I dati per la fattura sono quelli inseriti durante il pagamento. La fattura ti viene inviata separatamente.</li>
+    </ol>
+    <h3>Hai domande?</h3>
+    <p>Scrivimi quando vuoi, ti rispondo appena posso.</p>
+    <a class="btn" href="{{contact.whatsappUrl}}?text=Ciao%20Rita,%20ho%20appena%20acquistato%20il%20videocorso%20Sii%20Guerriero" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+    <p><a href="index.html">Torna alla home</a></p>
+  </div>
+</section>
+
+</main>
+
+{{> footer}}
+{{> cookie-banner}}
+
+</body>
+</html>

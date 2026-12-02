@@ -26,8 +26,8 @@ page-->
   },
   "areaServed": "IT",
   "offers": [
-    { "@type": "Offer", "name": "Assessment Singolo", "price": "49", "priceCurrency": "EUR" },
-    { "@type": "Offer", "name": "Assessment + Follow-up", "price": "79", "priceCurrency": "EUR" }
+    { "@type": "Offer", "name": "Assessment Singolo", "price": "99", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Assessment + Follow-up", "price": "149", "priceCurrency": "EUR" }
   ]
 }
 </script>
@@ -98,30 +98,32 @@ page-->
 <section class="section" id="pacchetti">
   <h2 class="section-title">Pacchetti</h2>
   <p class="u-text-center" style="color:var(--color-text-muted);">Scegli il percorso più adatto a te.</p>
+  <!-- STYLEGUIDE-DEVIATION: prezzi (99€/149€) nella pagina perche specifici di questo servizio; link Stripe in content.json (lifestyleMatrix.*) -->
   <div class="pricing">
     <div class="price-card price-card--large">
       <h3 class="price-card__title">Assessment Singolo</h3>
-      <div class="price-card__price">49€</div>
+      <div class="price-card__price">99€</div>
       <ul class="price-card__features">
         <li>Test Lifestyle Matrix completo</li>
         <li>Report dettagliato con radar e punteggi</li>
         <li>Le mie osservazioni e indicazioni per te</li>
         <li>Consegna entro 5 giorni lavorativi</li>
       </ul>
-      <a class="btn" href="https://wa.me/393477185545?text=Ciao%20Rita!%20Sono%20interessato/a%20all'Assessment%20Singolo%20della%20Lifestyle%20Matrix." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Contattami</a>
+      <a class="btn" href="{{lifestyleMatrix.paySingleUrl}}" target="_blank" rel="noopener">Acquista</a>
     </div>
     <div class="price-card price-card--large price-card--featured">
       <h3 class="price-card__title">Assessment + Follow-up</h3>
-      <div class="price-card__price">79€</div>
+      <div class="price-card__price">149€</div>
       <ul class="price-card__features">
         <li>Tutto dell'Assessment Singolo</li>
         <li>Secondo test dopo 3 mesi</li>
         <li>Report comparativo dei progressi</li>
         <li>Indicazioni aggiornate per il tuo percorso</li>
       </ul>
-      <a class="btn" href="https://wa.me/393477185545?text=Ciao%20Rita!%20Sono%20interessato/a%20al%20pacchetto%20Assessment%20%2B%20Follow-up%20della%20Lifestyle%20Matrix." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Contattami</a>
+      <a class="btn" href="{{lifestyleMatrix.payFollowupUrl}}" target="_blank" rel="noopener">Acquista</a>
     </div>
   </div>
+  <p class="caption u-text-center">Pagamento sicuro con Stripe. I prezzi sono comprensivi di IVA. Seguirà regolare fattura.</p>
 </section>
 
 <section class="section-alt">

@@ -28,6 +28,7 @@
     "privacyId": "67937036"
   },
   "brevo": {
+    "unsubscribeTag": "{{ unsubscribe }}",
     "formUrl": "https://9849341c.sibforms.com/serve/MUIFABGa1kTJDl4HsV-sA5c5oif7um-oVza5H64KFWJHKiGHk_qERtAZJkFGyHu5X4wfzE0BiKRIuk0g-bIdKIMONfs5_lrIm50Asxi7RZyfd1Q1VUvlu768kNYMFDtDgP3VZgsqhLu8rK6ZrAmkfoaKQKLh_OfuCriKEBMKXkiswqMq4NPFXRKx4MhD_jj0BAckL3UO4h8-7pU-jQ=="
   },
   "nav": [

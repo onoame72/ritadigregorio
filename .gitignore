@@ -17,6 +17,7 @@ Thumbs.db
 # File accidentali
 rita-website-chat
 invito-siigioia-1.html
+__pycache__/
 
 # Newsletter email (STYLEGUIDE §14): si copiano in Brevo, NON si pubblicano su GitHub
 pages/newsletter-*.html

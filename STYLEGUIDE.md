@@ -171,13 +171,12 @@ Footer con social, Iubenda, copyright. Modificare **solo** `partials/footer.html
 ### 3.9 `.cookie-banner`
 Banner consenso. Modificare **solo** `partials/cookie-banner.html` e `assets/js/cookies.js`.
 
-### 3.11 `.webinar-promotion`
-Per promozioni di eventi (webinar), usare `.section` e `.split` (immagine locandina + testo).
-- Struttura: `.section` (bianco) o `.section-alt` (beige) per alternanza.
-- Modificatori: sempre `.split` per layout desktop, `.u-text-center` per mobile se necessario.
-- Bottone: `.btn` con link WhatsApp (`{{contact.whatsappUrl}}?text=...`) o pagina dedicata.
-- Badge: P `<p class="label" style="color:var(--color-gold);margin-bottom:5px;">`
-- Titolo: `<h2>`
+### 3.11 `.incontro-banner`
+Banner promozionale sopra la topbar che promuove l'acquisto del prossimo incontro della Sii Gioia Academy. Definito in `partials/banner-incontro.html`, incluso da `partials/topbar.html`: modificarlo **solo** lì.
+- Testo: `banner.label` («Sii Gioia Academy: Prossimo incontro»), poi data, tema e prezzo.
+- La data, il tema e il prezzo arrivano da `content.json > singoloIncontro`: `next` è calcolata a ogni build da `compute_next_incontro()` in `build.py` (primo incontro con `date` non ancora passata). Non scrivere date a mano nel banner.
+- La CTA non porta al checkout: punta a `sii-gioia.html` (`banner.href`), dove la persona trova tutte le informazioni e il pulsante Stripe. Il pagamento resta un solo passo avanti, non nel banner.
+- Per un evento promo diverso (webinar, apertura iscrizioni) usare `.section` + `.split` come in `.webinar-promotion`: `.section` (bianco) o `.section-alt` (beige) per l'alternanza, `.btn` con link WhatsApp o pagina dedicata, badge `<p class="label">`, titolo `<h2>`.
 
 ---
 
@@ -193,7 +192,7 @@ Regole:
 
 Accessibilità minima obbligatoria:
 - Hamburger: `<button aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">`. Il JS aggiorna `aria-expanded`.
-- Skip link "Salta al contenuto" in cima a ogni pagina, puntato a `<main id="main">`.
+- Skip link "Salta al contenuto" in cima a ogni pagina, puntato a `<main id="main">`. Nascosto con `transform: translateY(-150%)` e riportato visibile con `:focus` (mai con `top` negativo: con padding e line-height lascia una striscia scura visibile in alto a sinistra).
 - `<img>` sempre con `alt` descrittivo. `alt=""` solo per immagini puramente decorative.
 - Focus visibile: `:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }`.
 - Link esterni: `target="_blank" rel="noopener"`.
@@ -341,6 +340,7 @@ Cambiare il numero WhatsApp o l'email deve richiedere **una sola** modifica in `
   - `{{ chiave.sotto-chiave }}` sostituisce con valore da `content.json`
   - `{{#each lista}}...{{this.campo}}...{{/each}}` itera su un array
   - `{{ page.title }}`, `{{ page.description }}`, `{{ page.path }}` vengono da un blocco `<!--page {...json...} page-->` in cima al sorgente
+- Valori calcolati (non scritti a mano in `content.json`): `compute_next_incontro()` aggiunge a ogni build `singoloIncontro.next` (primo incontro non ancora passato) e `singoloIncontro.upcoming` (elenco dei non ancora passati, confronto su `dates[].date` in formato `YYYY-MM-DD`). Quando un incontro passa, basta ricostruire perché il banner e la lista si aggiornino.
 
 ### 10.2 Workflow
 1. Modifica `pages/*.html`, `partials/*.html`, `assets/**`, `content.json`

@@ -53,11 +53,13 @@ img {
   outline-offset: 2px;
 }
 
-/* Skip link per accessibilità */
+/* Skip link per accessibilità: nascosto con translate, non con top negativo,
+   altrimenti con padding e line-height resta una striscia visibile in alto a sinistra */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
+  transform: translateY(-150%);
   background: var(--color-bg-dark);
   color: var(--color-text-on-dark);
   padding: 8px 16px;
@@ -66,7 +68,7 @@ img {
 }
 
 .skip-link:focus {
-  top: 0;
+  transform: none;
 }
 
 /* Rispetto reduced motion */

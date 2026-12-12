@@ -180,6 +180,45 @@ def load_partials() -> dict:
     return out
 
 
+def compute_next_incontro(content: dict) -> None:
+    """Deriva da singoloIncontro.dates le chiavi calcolate a ogni build:
+
+      singoloIncontro.next      primo incontro non ancora passato (label, topic, date)
+      singoloIncontro.upcoming  elenco degli incontri non ancora passati
+
+    Così la data promossa in home e la lista nella pagina Academy si aggiornano
+    da sole quando un incontro passa (basta ricostruire il sito).
+    """
+    singolo = content.get("singoloIncontro")
+    if not isinstance(singolo, dict):
+        return
+
+    today = datetime.now().date()
+    upcoming = []
+    for item in singolo.get("dates") or []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            when = datetime.strptime(item.get("date", ""), "%Y-%m-%d").date()
+        except ValueError:
+            warn(f'data non valida in singoloIncontro.dates: {item.get("date")!r}')
+            continue
+        if when >= today:
+            upcoming.append(item)
+
+    singolo["upcoming"] = upcoming
+
+    if upcoming:
+        singolo["next"] = dict(upcoming[0])
+    else:
+        # Nessun incontro in calendario: il banner resta valido ma non promette date.
+        singolo["next"] = {
+            "label": "Nuove date in arrivo",
+            "topic": "Il calendario di questa edizione è concluso: scrivimi per sapere quando riparte",
+            "date": "",
+        }
+
+
 def build_page(page_file: Path, partials: dict, content: dict) -> dict:
     src = read_file(page_file)
     meta, body = extract_page_meta(src)
@@ -271,6 +310,7 @@ def main() -> int:
         return 0
 
     content = json.loads(read_file(CONTENT_FILE))
+    compute_next_incontro(content)
     partials = load_partials()
 
     page_files = sorted(PAGES_DIR.glob("*.html"))

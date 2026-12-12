@@ -89,6 +89,44 @@
   }
 }
 
+/* ===== Banner prossimo incontro (sopra la topbar) ===== */
+.incontro-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  background: var(--color-gold);
+  color: var(--color-text);
+  padding: 8px 20px;
+  text-align: center;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.incontro-banner__label {
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  font-size: var(--fs-xsmall);
+}
+
+.incontro-banner__text {
+  margin: 0;
+}
+
+.incontro-banner__cta {
+  color: var(--color-text);
+  font-weight: bold;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.incontro-banner__cta:hover {
+  color: var(--color-text);
+}
+
 /* ===== Hero ===== */
 .hero {
   text-align: center;
@@ -966,48 +1004,6 @@
   border-radius: var(--radius-lg);
 }
 
-/* ===== Promo bar (banner offerta a tempo, sopra la topbar) ===== */
-.promo-bar {
-  background: var(--color-gold);
-  color: var(--color-text);
-  padding: 8px 20px;
-  text-align: center;
-  font-size: var(--fs-small);
-  line-height: 1.4;
-}
-
-.promo-bar[hidden] {
-  display: none;
-}
-
-.promo-bar__text {
-  margin: 0;
-}
-
-.promo-bar__link {
-  color: var(--color-text);
-  font-weight: bold;
-  text-decoration: underline;
-  margin-left: 6px;
-  white-space: nowrap;
-}
-
-.promo-bar__link:hover {
-  color: var(--color-text);
-}
-
-/* ===== Promo (blocco evento/offerta a tempo) ===== */
-.promo__image {
-  justify-self: center;
-  width: 100%;
-  max-width: 360px;
-}
-
-.promo__label {
-  color: var(--color-gold);
-  margin-bottom: 5px;
-}
-
 /* ===== Pagina Academy ===== */
 .hero__logo {
   display: block;
@@ -1025,20 +1021,6 @@
   margin: 0 0 5px;
   color: var(--color-text-on-dark-muted);
   text-decoration: line-through;
-}
-
-/* Domanda-gancio evidenziata in un blocco promo */
-.promo__hook {
-  margin: 0 0 20px;
-  padding-left: 16px;
-  border-left: 3px solid var(--color-gold);
-  font-family: var(--font-heading);
-  font-size: var(--fs-h3);
-  line-height: var(--lh-heading);
-}
-
-[data-promo-deadline][hidden] {
-  display: none;
 }
 
 /* ===== Testo di invito sopra la CTA di acquisto ===== */

@@ -44,22 +44,23 @@
   "booking": {
     "calUrl": "https://cal.com/ritadigregorio"
   },
-  "promo": {
-    "webinar2027": {
-      "firstDeadline": "2026-12-07T22:00:00+01:00",
-      "deadline": "2027-01-04T22:00:00+01:00",
-      "dec7Url": "https://cal.com/webinar-2027-7-dicembre",
-      "jan4Url": "https://cal.com/webinar-2027-4-gennaio",
-      "bannerText": "Webinar gratuito: 2027, scegli come vuoi stare. 4 gennaio, ore 20:30",
-      "bannerLabel": "Iscriviti",
-      "href": "webinar-2027.html"
+  "singoloIncontro": {
+    "price": "25 €",
+    "payUrl": "https://buy.stripe.com/eVqcN76Nx930gGecZhcs80b",
+    "dates": [
+      { "date": "2026-12-17", "label": "Giovedì 17 dicembre 2026", "topic": "Autostima e valore personale" },
+      { "date": "2027-01-21", "label": "Giovedì 21 gennaio 2027", "topic": "Gestione dello stress" },
+      { "date": "2027-02-18", "label": "Giovedì 18 febbraio 2027", "topic": "L'arte di lasciare andare" },
+      { "date": "2027-03-18", "label": "Giovedì 18 marzo 2027", "topic": "Comunicazione efficace" },
+      { "date": "2027-04-15", "label": "Giovedì 15 aprile 2027", "topic": "La paura del giudizio" },
+      { "date": "2027-05-20", "label": "Giovedì 20 maggio 2027", "topic": "Reinventarsi dopo una crisi" },
+      { "date": "2027-06-17", "label": "Giovedì 17 giugno 2027", "topic": "Perdono" }
+    ],
+    "banner": {
+      "label": "Sii Gioia Academy: Prossimo incontro",
+      "href": "sii-gioia.html",
+      "ctaText": "Partecipa"
     }
-  },
-  "academy": {
-    "offerDeadline": "2027-01-07T23:59:59+01:00",
-    "payRegalatiUrl": "https://buy.stripe.com/3cI8wRdbV3IGey6aR9cs802",
-    "payGiftUrl": "https://buy.stripe.com/bJeeVf1td2EC9dM4sLcs804",
-    "payDueUrl": "https://buy.stripe.com/7sYdRb9ZJfro61AaR9cs803"
   },
   "guerriero": {
     "payUrl": "https://buy.stripe.com/eVqfZjgo7cfcgGef7pcs805"

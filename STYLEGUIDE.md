@@ -372,7 +372,7 @@ Hook `.git/hooks/pre-commit` che esegue `python3 build.py` e poi `python3 build.
 - Non si inseriscono stili inline nuovi.
 - Non si duplicano topbar/footer/cookie banner nelle pagine.
 - Non si hard-codano colori o font size letterali.
-- Non si aggiungono nuove pagine senza: topbar, footer, cookie banner, metadata completi, voce in sitemap.
+- Non si aggiungono nuove pagine senza: topbar, footer, cookie banner, metadata completi, voce in sitemap. Eccezione: le newsletter (§14).
 - Non si fa push senza aver eseguito `build.py`.
 - Non si modificano `quiz/` e `lifestyle-matrix/` seguendo queste regole: sono app indipendenti con lifecycle proprio.
 
@@ -392,3 +392,19 @@ con commento
 ```
 
 Ogni deviazione ha un commento marker `<!-- STYLEGUIDE-DEVIATION: motivo -->` accanto al codice, così è grep-abile.
+
+---
+
+## 14. Newsletter (email)
+
+Le newsletter sono pagine sorgente `pages/newsletter-*.html`, compilate da `build.py` come le altre, ma **non sono pagine del sito**: si copiano in Brevo e si inviano via email.
+
+- **Non si pushano su GitHub**: né la sorgente in `pages/` né l'HTML generato nella root finiscono nel repo. `.gitignore` esclude `pages/newsletter-*.html` e `newsletter-*.html`, quindi le newsletter non arrivano su GitHub Pages, non sono raggiungibili da nessun link del sito e non vanno citate in `sitemap.xml` né nella nav.
+- Header meta con `"sitemap": false` (esclude la pagina da `sitemap.xml`) e `<meta name="robots" content="noindex">` nel `<head>`.
+- Niente topbar, footer, cookie banner e partial del sito: il template è autonomo.
+- Layout a tabelle con stili inline e colori letterali (allineati ai token di §2.1), perché i client di posta non supportano `<style>`, classi né `var()`. Va segnalato con il marker `<!-- STYLEGUIDE-DEVIATION: ... -->` (vedi §13).
+- Immagini con URL assoluti `{{site.url}}/images/...`, colore del testo esplicito sull'`<img>` (l'`alt` appare in nero su fondo scuro se l'immagine non si carica) e `width` esplicita. Le immagini devono essere **pubblicate** (push + deploy Pages) prima dell'anteprima/invio.
+- Link di cancellazione: `{{brevo.unsubscribeTag}}`. Il build svuota i placeholder non risolti, quindi `{{ unsubscribe }}` scritto direttamente nel sorgente esce come `href=""`. Il valore in `content.json` fa sì che il tag di Brevo arrivi intatto nell'output.
+- Link ai servizi con UTM: `?utm_source=brevo&amp;utm_campaign=<slug>&amp;utm_medium=email`.
+- Testo di anteprima (preheader): `<div>` nascosto in cima al `<body>`, massimo 90 caratteri circa.
+- Si copia in Brevo l'HTML **generato nella root**, mai la sorgente di `pages/` (contiene i segnaposto non risolti).

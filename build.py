@@ -33,8 +33,9 @@ In cima a una pagina sorgente:
   page-->
 
 Uso:
-  python3 build.py           build completo
-  python3 build.py --check   verifica che l'output sia sincronizzato (exit 1 se no)
+  python3 build.py                 build completo
+  python3 build.py --check         verifica che l'output sia sincronizzato (exit 1 se no)
+  python3 build.py --date=YYYY-MM-DD   simula il build a una data (test del banner)
 """
 
 from __future__ import annotations
@@ -44,7 +45,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -54,6 +55,41 @@ CONTENT_FILE = ROOT / "content.json"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 
 CHECK_MODE = "--check" in sys.argv[1:]
+
+# Il sito è italiano: "oggi" è sempre la data di Europe/Rome, non quella del server.
+# Senza questo, un runner in UTC (GitHub Actions) sposterebbe il banner un giorno
+# prima a cavallo della mezzanotte, e build.py --check darebbe esito diverso in CI.
+try:
+    from zoneinfo import ZoneInfo
+
+    ROME_TZ = ZoneInfo("Europe/Rome")
+except Exception:  # Python < 3.9 o tzdata assente
+    ROME_TZ = None
+
+
+def today_in_rome() -> date:
+    if ROME_TZ is not None:
+        return datetime.now(ROME_TZ).date()
+    return datetime.now().date()
+
+
+def parse_today_arg(argv: list) -> date:
+    """Data di riferimento per compute_next_incontro(): oggi, oppure --date=YYYY-MM-DD.
+
+    Serve a provare il banner senza aspettare il calendario (es. build.py --date=2027-01-22).
+    """
+    for arg in argv:
+        if arg.startswith("--date="):
+            raw = arg.split("=", 1)[1].strip()
+            try:
+                return datetime.strptime(raw, "%Y-%m-%d").date()
+            except ValueError:
+                fail(f"--date non valida: {raw!r} (formato atteso YYYY-MM-DD)")
+                return today_in_rome()
+    return today_in_rome()
+
+
+TODAY = today_in_rome()
 
 PAGE_META_RE = re.compile(r"<!--page\s+([\s\S]*?)\s+page-->\s*")
 EACH_RE = re.compile(r"\{\{#each\s+([\w.]+)\s*\}\}([\s\S]*?)\{\{/each\}\}")
@@ -71,6 +107,12 @@ def fail(msg: str) -> None:
 
 def warn(msg: str) -> None:
     print(f"[warn] {msg}", file=sys.stderr)
+
+
+def apply_date_arg(argv: list) -> None:
+    """Applica --date=YYYY-MM-DD a TODAY (dopo che fail() esiste, per poterlo usare)."""
+    global TODAY
+    TODAY = parse_today_arg(argv)
 
 
 def read_file(p: Path) -> str:
@@ -193,7 +235,7 @@ def compute_next_incontro(content: dict) -> None:
     if not isinstance(singolo, dict):
         return
 
-    today = datetime.now().date()
+    today = TODAY
     upcoming = []
     for item in singolo.get("dates") or []:
         if not isinstance(item, dict):
@@ -310,6 +352,10 @@ def main() -> int:
         return 0
 
     content = json.loads(read_file(CONTENT_FILE))
+    apply_date_arg(sys.argv[1:])
+    if EXIT_CODE != 0:
+        # --date non valida: non costruire nulla con una data incerta.
+        return EXIT_CODE
     compute_next_incontro(content)
     partials = load_partials()
 

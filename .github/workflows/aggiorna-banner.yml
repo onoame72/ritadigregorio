@@ -1,0 +1,69 @@
+name: Aggiorna il banner del prossimo incontro
+
+# Rigenera il sito ogni giorno: quando un incontro passa, compute_next_incontro()
+# (build.py) sposta il banner sul successivo e la lista "upcoming" si accorcia.
+# Il commit viene fatto solo se l'output cambia davvero.
+
+on:
+  schedule:
+    # 06:10 UTC = 07:10 / 08:10 in Italia
+    - cron: "10 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: aggiorna-banner
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rigenera il sito
+        run: python3 build.py
+
+      - name: Verifica la sincronia
+        run: python3 build.py --check
+
+      - name: Commit se qualcosa è cambiato
+        id: commit
+        run: |
+          # Solo i file che questo workflow rigenera: gli altri non vanno toccati.
+          git add -- '*.html' sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica: il banner è già aggiornato."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(banner): sposta il banner sul prossimo incontro ($(TZ=Europe/Rome date +%Y-%m-%d))"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Pubblica su GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git push origin HEAD:main
+          # Il push fatto con GITHUB_TOKEN non riavvia pages-build-deployment:
+          # il build di Pages va richiesto esplicitamente.
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            || echo "::warning::Push completato ma build di Pages non richiesto: rilancia il deploy da Settings → Pages."

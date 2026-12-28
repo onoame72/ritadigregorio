@@ -351,6 +351,17 @@ Cambiare il numero WhatsApp o l'email deve richiedere **una sola** modifica in `
 
 In CI o pre-commit si può usare `python3 build.py --check` per verificare che l'output sia sincronizzato (exit code 1 se non lo è).
 
+Per provare il banner a una data futura senza aspettare il calendario:
+`python3 build.py --date=2027-01-22` (sostituisce «oggi» in `compute_next_incontro()`; poi rilanciare `python3 build.py` senza argomenti per tornare alla data reale).
+
+### 10.2.1 Aggiornamento automatico del banner (GitHub Actions)
+`.github/workflows/aggiorna-banner.yml` esegue ogni giorno alle 06:10 UTC (07:10 / 08:10 in Italia): `build.py`, poi `build.py --check`, poi — **solo se l'output è cambiato** — commit `chore(banner): sposta il banner sul prossimo incontro (<data>)` su `*.html` e `sitemap.xml`, push su `main` e richiesta esplicita del build di Pages (`POST /repos/{owner}/{repo}/pages/builds`), perché il push con `GITHUB_TOKEN` non riavvia `pages-build-deployment`.
+
+Conseguenze pratiche:
+- nessuno deve toccare il banner quando un incontro passa: basta che la voce `singoloIncontro.dates` esista in `content.json`;
+- quando l'ultima data è passata il banner mostra «Nuove date in arrivo»: per evitare che resti così a lungo, aggiungere le nuove date in `dates` prima che scada l'ultima;
+- il workflow può essere lanciato a mano da Actions → «Aggiorna il banner del prossimo incontro» → *Run workflow*.
+
 ### 10.3 Pre-commit (opzionale, consigliato)
 Hook `.git/hooks/pre-commit` che esegue `python3 build.py` e poi `python3 build.py --check`. Non installato di default; va attivato manualmente.
 
